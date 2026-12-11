@@ -181,12 +181,58 @@ function BorrarEtiquetasHandle()
         repintar();
     }
 }
+function CancelarFormHandle()
+{
+    this.handleEvent = function(event) {
+        this.formulario.remove();
+        this.botonAnyadir.disabled = false;
+    };
+}
 
-export{
+function enviarGastoHandle(event)
+{
+    event.preventDefault();
+
+    let form = event.currentTarget;
+    let descripcion = form.elements["descripcion"].value;
+    let valor = Number(form.elements["valor"].value);
+    let fecha = form.elements["fecha"].value;
+    let etiquetas = form.elements["etiquetas"].value.split(",");
+
+    let nuevoGasto = new logica.CrearGasto(descripcion, valor, fecha, ...etiquetas);
+    logica.anyadirGasto(nuevoGasto);
+
+    repintar();
+
+    document.getElementById("anyadirgasto-formulario").disabled = false;
+}
+
+function nuevoGastoWebFormulario(event) 
+{
+    let plantillaFormulario = document.getElementById("formulario-template").content.cloneNode(true);
+    var formulario = plantillaFormulario.querySelector("form");
+
+    formulario.addEventListener("submit", enviarGastoHandle);
+
+    let cancelarHandler = new CancelarFormHandle();
+    cancelarHandler.formulario = formulario;
+    cancelarHandler.botonAnyadir = event.currentTarget;
+
+    let btnCancelar = formulario.querySelector("button.cancelar");
+    btnCancelar.addEventListener("click", cancelarHandler);
+
+    event.currentTarget.disabled = true;
+    document.getElementById("controlesprincipales").append(plantillaFormulario);
+}
+
+document.getElementById("anyadirgasto-formulario").addEventListener("click", nuevoGastoWebFormulario);
+
+export {
     mostrarDatoEnId,
-    mostrarGastoWeb,    
+    mostrarGastoWeb,
     mostrarGastosAgrupadosWeb,
     repintar,
     actualizarPresupuestoWeb,
     nuevoGastoWeb,
+    nuevoGastoWebFormulario
 }

@@ -66,6 +66,16 @@ function mostrarGastoWeb(idElemento, gasto)
     botonBorrar.addEventListener("click",manejadorBorrar)
     divGasto.append(botonBorrar)
 
+    let botonEditarForm = document.createElement("button");
+    botonEditarForm.type = "button";
+    botonEditarForm.className = "gasto-editar-formulario";
+    botonEditarForm.textContent = "Editar (formulario)";
+
+    let manejadorEditarForm = new EditarHandleFormulario();
+    manejadorEditarForm.gasto = gasto;
+    botonEditarForm.addEventListener("click", manejadorEditarForm);
+    divGasto.append(botonEditarForm);
+
     caja.append(divGasto);
 }
 
